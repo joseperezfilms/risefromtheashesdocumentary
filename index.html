@@ -708,9 +708,11 @@ fbq('track', 'PageView');
 
 <script>
   // ===== RENTAL SETTINGS: change these three lines when the Hiway link is ready =====
-  var RENT_URL    = "";   // paste the Hiway SmartLink here, in quotes. Leave empty until it is live.
-  var RENT_PRICE  = "";   // for example "$5.99". Leave empty to hide the price.
-  var RENT_WINDOW = "";   // for example "48 hours". Leave empty to hide the rental length.
+  var RENT_URL    = "https://watch.onthehiway.com/fzo2mi9vjn";   // paste the Hiway SmartLink here, in quotes. Leave empty until it is live.
+  var RENT_PRICE  = "$3.99";   // rental price. Leave empty to hide the price.
+  var BUY_PRICE   = "";   // buy price. Leave empty to hide it.
+  var RENT_WINDOW = "48 hours";   // time to finish once play is pressed. Leave empty to hide.
+  var RENT_START  = "2 days";   // time to press play after renting. Leave empty to hide.
   // ================================================================================
 
   (function(){
@@ -733,13 +735,13 @@ fbq('track', 'PageView');
     if (live) {
       var st = document.querySelector('.js-status'); if (st) st.textContent = 'Now available on video on demand';
       var meta = document.querySelector('.js-rentmeta');
-      if (meta) meta.innerHTML = RENT_WINDOW ? '<strong>' + (RENT_PRICE || 'Rental') + '</strong> &middot; ' + RENT_WINDOW + ' to watch once you start' : 'Watch from home. Share it with your family and friends.';
+      if (meta) meta.innerHTML = RENT_PRICE ? '<strong>Rent ' + RENT_PRICE + '</strong>' + (BUY_PRICE ? ' &middot; or buy ' + BUY_PRICE : '') + (RENT_WINDOW ? ' &middot; ' + RENT_WINDOW + ' to finish once you press play' : '') + ' &middot; Powered by HiWay' : 'Watch from home. Share it with your family and friends.';
       var tl = document.querySelector('.js-tlrent'); if (tl) tl.textContent = 'Rental is live. Watch the film from home.';
       var tld = document.querySelector('.tl-item .tl-date'); if (tld) tld.textContent = 'Now';
       var p = document.querySelector('.js-price');
-      if (p && (RENT_PRICE || RENT_WINDOW)) p.textContent = [RENT_PRICE, RENT_WINDOW ? RENT_WINDOW + ' of access' : ''].filter(Boolean).join(' for ');
+      if (p && RENT_PRICE) p.textContent = 'Rent for ' + RENT_PRICE + (BUY_PRICE ? ' or buy for ' + BUY_PRICE : '') + (RENT_WINDOW ? ', with ' + RENT_WINDOW + ' to finish once you press play.' : '.');
       var f = document.querySelector('.js-faqprice');
-      if (f && (RENT_PRICE || RENT_WINDOW)) f.textContent = (RENT_PRICE ? 'The rental is ' + RENT_PRICE + '. ' : '') + (RENT_WINDOW ? 'You have ' + RENT_WINDOW + ' to watch.' : 'The rental length is shown at checkout.');
+      if (f && RENT_PRICE) f.textContent = 'You can rent the film for ' + RENT_PRICE + (BUY_PRICE ? ' or buy it for ' + BUY_PRICE : '') + '. ' + (RENT_WINDOW ? 'Once you press play you have ' + RENT_WINDOW + ' to finish watching.' + (RENT_START ? ' Start within ' + RENT_START + ' of renting.' : '') : 'The rental length is shown at checkout.');
       document.querySelectorAll('.how-card .d').forEach(function(d){ if (/secure checkout/.test(d.textContent)) d.textContent = 'It opens a secure checkout.'; });
       var s = document.getElementById('signup'); if (s) { var h = s.querySelector('h2'); var lede = s.querySelector('.lede'); if (h) h.textContent = 'Stay in the loop.'; if (lede) lede.textContent = 'Get updates on screenings, new stories and what comes next.'; }
     }
@@ -800,6 +802,7 @@ fbq('track', 'PageView');
 <script>
   // Approved reviews live here. Add each approved review as {name:"First L.", text:"...", date:"Nov 12, 2026"}, newest first.
   var REVIEWS = [
+    {name:"Luna Stylez", text:"The title is what caught my attention, but the story is what kept me watching. I loved it. As a photographer, I really appreciated the lighting and color grading. You can tell a lot of care went into how it looks, and it lets the people and their town come through. Huge respect to Jose Perez and the whole crew for putting this together.", date:"Dec 14, 2026"},
     {name:"Corey B.", text:"This was such a powerful documentary showing how strong of a community Santa Clarita really is. It was great to see these businesses thrive after such a devastating loss. Amazing work Jose Perez!!! I look forward to your next movie 😍🙌", date:"Nov 30, 2026"},
     {name:"Catalina", text:"This film is about community, support and caring for each other. It's about rebuilding; even the leaders of the city offered assistance. You leave feeling warmth in your heart and hopeful for those affected by the fire.", date:"Nov 17, 2026"},
     {name:"Andres S.", text:"The documentary was so well done in every way, and it really connects with those affected and the entire community. We look forward to seeing the documentary again. It is a very special film. Thank you, Jose!", date:"Nov 16, 2026"},
